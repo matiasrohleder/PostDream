@@ -38,7 +38,7 @@ STOPSIGNAL SIGTERM
 ENTRYPOINT ["postdream-standalone"]
 
 # ---------- 3b. Runtime (default target): PostDream only, PostgreSQL is external ----------
-FROM alpine:3.21
+FROM alpine:3.25
 RUN apk add --no-cache ca-certificates tzdata && adduser -D -H -u 10001 postdream
 COPY --from=api /out/postdream /usr/local/bin/postdream
 USER postdream
