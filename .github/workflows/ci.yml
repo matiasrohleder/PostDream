@@ -53,7 +53,7 @@ jobs:
       - name: Docs container serves the site
         run: |
           set -x
-          docker build -t postdream-docs website
+          docker build -f website/Dockerfile.caddy -t postdream-docs website
           docker run -d --name docs -e PORT=8080 -p 8080:8080 postdream-docs
           for i in $(seq 1 20); do curl -fs http://localhost:8080/healthz && break; sleep 1; done
           curl -fs http://localhost:8080/ | grep -q PostDream
